@@ -1419,8 +1419,8 @@ SHOW_SPLASH() {
 		*) SCALE=0 ;;
 	esac
 
-	case "$(GET_VAR "device" "board/name")" in
-		rg28xx-h | rg-vita-pro) ROTATE=270 ;;
+	case "$(GET_VAR "device" "board/name"):$ROLE" in
+		rk-pixel-2:shutdown | rg28xx-h:* | rg-vita-pro:*) ROTATE=270 ;;
 		*) ROTATE=0 ;;
 	esac
 

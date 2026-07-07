@@ -112,6 +112,17 @@ DO_START() {
 			fi
 			;;
 		rg*) EMU_VER="rg" ;;
+		rk-pixel-2)
+			EMU_VER="rk"
+
+			# The Pixel 2 controls are exposed by the out-of-tree Rocknix joypad
+			# driver.  Udev should normally autoload this from the DTB modalias, but
+			# make it explicit here so setup has input even if early module autoload
+			# races or fails during first boot.
+			modprobe gpio_keys 2>/dev/null || true
+			modprobe rocknix_joypad 2>/dev/null || \
+				insmod "/lib/modules/$(uname -r)/extra/rocknix-joypad.ko" 2>/dev/null || true
+			;;
 		mgx* | tui*)
 			EMU_VER="tui"
 
